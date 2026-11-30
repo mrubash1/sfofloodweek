@@ -56,6 +56,8 @@ h1{font-size:clamp(24px,2.4vw,30px);line-height:1.1;margin:0;font-weight:700}
 .play{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--panel);cursor:pointer;display:grid;place-items:center;flex:none}
 .skip{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);cursor:pointer;display:grid;place-items:center;flex:none}
 .tlabel{font-size:24px;font-weight:700;white-space:nowrap;min-width:6.9em;text-align:center;font-variant-numeric:tabular-nums}
+.tlabel small{font-size:.75em;font-weight:600;color:var(--mute);margin-right:.3em}
+@media(max-width:560px){.tlabel{line-height:1.05}.tlabel small{display:block;margin:0;font-size:12.5px;line-height:1.2}}
 .seg{display:flex;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;flex:none;margin-left:6px}
 .seg button{min-height:40px;padding:0 14px;border:0;background:none;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
@@ -75,8 +77,10 @@ h1{font-size:clamp(24px,2.4vw,30px);line-height:1.1;margin:0;font-weight:700}
 /* timeline */
 .tline{background:var(--panel);border-bottom:1px solid var(--line);padding-block:8px 6px}
 .tlh{display:grid;grid-template-columns:1fr auto;align-items:start;gap:3px 14px}.tlh .tlt{grid-column:1;grid-row:1}.tlh .key{grid-column:1/-1;grid-row:2}
-.tlh .segr{grid-column:2;grid-row:1;align-self:start}
-@media (max-width:560px){.tlh{grid-template-columns:1fr}.tlh .segr{grid-column:1;grid-row:2;width:100%;margin:6px 0 2px}.tlh .segr button{flex:1}.tlh .key{grid-row:3}}.tlh .segr button{min-height:32px;padding:0 11px;font-size:13.5px}
+.tlh .rngp{grid-column:2;grid-row:1;align-self:start;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.rngp label{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
+.rngp input{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:4px 8px;min-height:34px}
+@media (max-width:560px){.tlh{grid-template-columns:1fr}.tlh .rngp{grid-column:1;grid-row:2;justify-content:flex-start;margin:6px 0 2px;flex-wrap:nowrap}.rngp label{flex:1;min-width:0}.rngp input{flex:1;min-width:0}.tlh .key{grid-row:3}}.tlh .segr button{min-height:32px;padding:0 11px;font-size:13.5px}
 .tlt{font-size:19px;font-weight:700}
 .key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--mute)}
 .key i{display:inline-block;width:16px;height:3px;margin-right:5px;vertical-align:middle;border-radius:2px}
@@ -207,7 +211,7 @@ html:not(.nolow) .mapw.gl .landp,html:not(.nolow) .mapw.gl .sfop{fill:none;strok
 <body>
 <header class="hd pad">
   <div class="hdi">
-    <div class="ttl"><h1>SFO flood week <span class="yr">Nov-Dec 2026</span></h1><span class="sub" id="hsub">Past week, Nov 23 to 30: what the SF gauge measured</span></div>
+    <div class="ttl"><h1>SFO flood week <span class="yr">Nov-Dec 2026</span></h1><span class="sub" id="hsub">Nov 23 to Nov 29: measured</span></div>
     <p class="warn"><b>Not updated after Nov 30, 2026.</b> Unofficial estimate, not a flood warning; a low reading doesn't mean a spot stays dry. <a href="https://www.weather.gov/mtr/">NWS Bay Area alerts</a></p>
   </div>
 </header>
@@ -216,9 +220,9 @@ html:not(.nolow) .mapw.gl .landp,html:not(.nolow) .mapw.gl .sfop{fill:none;strok
     <div class="ctl">
       <button class="play" id="play" aria-label="Play through the chart"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="playIcon" d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button>
       <button class="skip" id="back" aria-label="Back one hour"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3L5.5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <span class="tlabel" id="tlabel" aria-live="polite">Wed 11:30 am</span>
+      <span class="tlabel" id="tlabel" aria-live="polite"><small>Wed 11/25</small> 11:30 am</span>
       <button class="skip" id="fwd" aria-label="Forward one hour"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="seg" role="group" aria-label="Scenario"><button id="likely" aria-pressed="true">Likely</button><button id="high" aria-pressed="false" title="High case: 0.3 ft above the likely forecast">High</button></div>
+      <div class="seg" role="group" aria-label="Scenario"><button id="likely" aria-pressed="true">Likely</button><button id="high" aria-pressed="false" disabled title="These dates are all measured, so there is no High case">High</button></div>
     </div>
     <div class="lv" id="krows"></div>
     <div class="lut lut1" id="lut1"></div>
@@ -229,7 +233,7 @@ html:not(.nolow) .mapw.gl .landp,html:not(.nolow) .mapw.gl .sfop{fill:none;strok
 <main class="mainx">
 <div class="leftc">
 <section class="tline pad" aria-label="Week timeline">
-  <div class="tlh"><span class="tlt" id="tlt">Bay level at SFO, Nov 23 to 30, measured</span><div class="key"><span><i style="background:var(--teal)"></i><b id="kfc" style="font-weight:inherit">measured</b></span><span id="krg" style="display:none"><i style="background:var(--teal);opacity:.3;height:9px"></i>range</span><span><i style="background:var(--tab);height:1.5px"></i>tide table</span></div><div class="seg segr" role="group" aria-label="Time range"><button id="rp" aria-pressed="true" title="What the SF gauge measured, Nov 23 to 30">Past week</button><button id="r3" aria-pressed="false" title="Forecast as of Nov 30">3 days</button><button id="r7" aria-pressed="false" title="Loads the 7-day forecast">7 days</button></div><p id="rngMsg" role="status" hidden style="grid-column:1/-1;margin:2px 0 0;font-size:13px;color:var(--ink)"></p></div>
+  <div class="tlh"><span class="tlt" id="tlt">Bay level at SFO, Nov 23 to Nov 29</span><div class="key"><span><i style="background:var(--teal)"></i><b id="kfc" style="font-weight:inherit">measured</b></span><span id="krg" style="display:none"><i style="background:var(--teal);opacity:.3;height:9px"></i>range</span><span><i style="background:var(--tab);height:1.5px"></i>tide table</span></div><div class="rngp" role="group" aria-label="Dates shown" title="Nov 23 to Dec 7: measured through Nov 30, 9 AM, then the forecast"><label>From <input type="date" id="dFrom" min="2026-11-23" max="2026-11-29" value="2026-11-23"></label><label>To <input type="date" id="dTo" min="2026-11-23" max="2026-12-07" value="2026-11-29"></label></div><p id="rngMsg" role="status" hidden style="grid-column:1/-1;margin:2px 0 0;font-size:13px;color:var(--ink)"></p></div>
   <div class="fig" id="chart"><svg role="img" aria-label="Week of bay level next to SFO with flood thresholds, rain, and 3-hour flood, drain and wind ratings"></svg></div>
 </section>
 <aside class="side">
@@ -279,9 +283,9 @@ html:not(.nolow) .mapw.gl .landp,html:not(.nolow) .mapw.gl .sfop{fill:none;strok
     <p class="note" style="margin-top:8px">Tap a day to jump to its peak. Feet (NAVD88) at Oyster Point, next to SFO. SF gauge is what the official gauge measured that day, when shown; it peaks about 40 minutes before SFO.</p></details>
   </div>
   <div class="blk" id="story"><details class="fold"><summary><span class="st">Last week, this week, Christmas week</span><span class="sg">Last week peaked Tue and Wed at about 9.2 ft; this week stays just under flood level</span></summary>
-    <p>The chart opens on last week as measured: the SF gauge's hourly readings on top of Oyster Point's tide table. SFO's shoreline saw minor flooding every day from Monday to Friday, topping out at about <b>9.2 ft on both Tuesday and Wednesday</b>, just under moderate (9.4 ft). The gauge itself peaked at 8.2 ft on its own scale both days (8.3 ft on this page's scale), under NWS's 8.5 ft forecast for Wednesday. Saturday and Sunday stayed just under minor; Sunday's storm pushed the bay up to about 1.9 ft over its tide table, but on lower tides. Switch to 3 days or 7 days for the forecast as of Nov 30.</p>
+    <p>The chart opens on last week as measured: the SF gauge's hourly readings on top of Oyster Point's tide table. SFO's shoreline saw minor flooding every day from Monday to Friday, topping out at about <b>9.2 ft on both Tuesday and Wednesday</b>, just under moderate (9.4 ft). The gauge itself peaked at 8.2 ft on its own scale both days (8.3 ft on this page's scale), under NWS's 8.5 ft forecast for Wednesday. Saturday and Sunday stayed just under minor; Sunday's storm pushed the bay up to about 1.9 ft over its tide table, but on lower tides. Pick later dates, up to Dec 7, to see the forecast as of that morning.</p>
     <p>This week the morning highs climb again. In the Likely case they come within about 0.1 to 0.3 ft of SFO's minor flood level (8.5 ft) Friday to Sunday, topping out near <b>8.4 ft Sunday mid-morning</b>. That assumes the bay keeps running about 1.2 ft over its tide table, where the gauge read Monday morning. NWS has no coastal flood forecast for the bay this week, only a beach hazards statement for the Pacific coast through Wednesday, so surge is the open question: the High case, 0.3 ft more, reaches minor from Saturday on.</p>
-    <p>NWS's hourly grid for SFO has gusts up to about 28 mph Tuesday evening, about 0.4 in of rain from Thursday morning into Friday, and about 0.2 in Saturday night into Sunday. Switch the chart to 7 days to see the weekend.</p>
+    <p>NWS's hourly grid for SFO has gusts up to about 28 mph Tuesday evening, about 0.4 in of rain from Thursday morning into Friday, and about 0.2 in Saturday night into Sunday. Set the chart's dates to Dec 6 to see the weekend.</p>
     <p>Christmas week's tide table runs higher than Thanksgiving's. At Oyster Point it reaches 8.3 ft on Dec 24 around 11:20 AM, against 8.1 ft on Nov 25, and Dec 22 to 25 all run above 8.0 ft. If the bay again sits about 1.2 ft over its table, SFO's shoreline would reach about 9.5 ft, moderate flood level. That's more than three weeks out, so treat it as a heads-up, not a forecast.</p></details>
   </div>
   <div class="blk" id="places"><details class="fold"><summary><span class="st">Where SFO is exposed</span><span class="sg">A: SE corner by 28L · B: north runway ends · C: 101 south of SFO</span></summary>
@@ -370,23 +374,26 @@ const mkAN=(o,tail)=>[...NWS.map(p=>({t:p.t,a:p.a})),...o,...tail.map(([d,hm,a])
 // from now on: the bay held 1.2 ft over its table, where the gauge read Monday morning and about where it sat between storms last week
 const TAIL=[[30,'10:30',1.2]];
 const AN=mkAN(OBS,TAIL);
-const MHHW=7.18,THR=[9.05-0.5,9.05,9.98,11.25],HI=0.3;let RG=0;// range band: 0.3 ft for forecasts, none for measured
+const MHHW=7.18,THR=[9.05-0.5,9.05,9.98,11.25],HI=0.3,RGF=0.3;
+// measured data (before Nov 30 9 AM) has no High case or range band
+const hiAt=t=>high&&t>=TF0?HI:0,rgAt=t=>t>=TF0?RGF:0;
 // 3-hour blocks from Mon Nov 23: KSFO measured through Mon Nov 30 9 AM (Mon Nov 23 before 10 AM from that day's forecast), then the NWS grid
 const QPF=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4.4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.3,1.5,0.6,0,0.8,0.3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0.8,0.8,0.8,1.2,1.4,1,0.8,0.8,0.9,0.4,0.1,0,0,0,0,0,0,0,0,1.1];
 const WND=[6,7,7,6,6,5,6,5,5,5,3,3,6,9,7,9,8,0,11,3,10,8,5,0,3,0,5,5,6,8,3,0,0,0,3,3,3,6,6,6,9,0,6,9,6,3,5,8,8,10,8,16,16,18,15,11,14,9,6,9,8,8,0,1,5,7,10,15,16,18,23,23,21,15,9,5,5,7,7,5,6,6,6,8,10,10,7,9,9,8,6,8,9,9,8,7,6,3,2,5,5,5,5,7];
 const GST=[6,7,8,6,6,5,6,5,5,5,3,3,6,23,7,9,8,0,11,3,10,8,5,0,3,0,5,5,6,8,3,0,0,0,3,3,3,6,6,6,9,0,6,9,6,3,5,8,8,10,8,16,31,30,18,23,14,9,6,12,12,9,5,3,5,9,14,18,20,21,26,28,28,20,10,6,6,7,7,5,7,7,7,9,14,14,13,16,16,13,10,13,16,16,16,13,13,7,5,7,7,7,9,13];
 // windows are fixed (the page is not updated after Nov 30): Past week = measured Nov 23 to Nov 30 9 AM; 3 and 7 days = the forecast as of Nov 30 9 AM
 const B0=T(23,'00:00'),STEP=15*60e3,TP0=T(23,'00:00'),TP1=T(30,'09:00'),TF0=T(30,'09:00');
-// 3 days: Mon 9 AM through the end of Thu Dec 3; 7 days: a week from Mon 9 AM, within the 7-day data
-const T1_3=T(34,'00:00');
-let RANGE=0,WEEK=null,WEEK_END=0,t0=TP0,t1=TP1;
+// the window is any From/To pair of days from Nov 23 to Dec 7: measured until Nov 30 9 AM, the Nov 30 forecast after;
+// the page carries data to the end of Dec 4, and data/week.json (loaded only when needed) runs to Dec 7 6 PM
+const D_MIN='2026-11-23',D_MAX='2026-12-07',EMB_END=T(35,'00:00');
+let WEEK=null,WEEK_END=0,t0=TP0,t1=T(30,'00:00');
 function tideE(ev,t){for(let i=0;i<ev.length-1;i++){const a=ev[i],b=ev[i+1];if(t>=a.t&&t<=b.t){const f=(t-a.t)/(b.t-a.t);return a.h+(b.h-a.h)*(1-Math.cos(Math.PI*f))/2}}return ev[ev.length-1].h}
 const tide=t=>tideE(OP,t);
 function anom(t){if(t<=AN[0].t)return AN[0].a;for(let i=0;i<AN.length-1;i++){const a=AN[i],b=AN[i+1];if(t<=b.t)return a.a+(b.a-a.a)*(t-a.t)/(b.t-a.t)}return AN[AN.length-1].a}
 let high=false,sel=0;// pickSel opens on the next upcoming peak
-const lvl=t=>tide(t)+anom(t)+(high?HI:0);
+const lvl=t=>tide(t)+anom(t)+hiAt(t);
 const cls=v=>v>=THR[3]?4:v>=THR[2]?3:v>=THR[1]?2:v>=THR[0]?1:0;
-const SFT=[7.21,7.71,8.64,9.91],sfLvl=t=>tideE(SFE,t)+anom(t)+(high?HI:0),clsSF=v=>v>=SFT[3]?4:v>=SFT[2]?3:v>=SFT[1]?2:v>=SFT[0]?1:0;
+const SFT=[7.21,7.71,8.64,9.91],sfLvl=t=>tideE(SFE,t)+anom(t)+hiAt(t),clsSF=v=>v>=SFT[3]?4:v>=SFT[2]?3:v>=SFT[1]?2:v>=SFT[0]?1:0;
 const CN=['below flood level','within half a foot of minor','minor flooding','moderate flooding','major flooding'];
 const CV=i=>`var(--c${i})`,MC=i=>i?CV(i):'var(--tab)';
 const HS=[[6.0,[143,166,176]],[7.5,[242,211,91]],[8.5,[240,160,60]],[9.2,[216,67,43]],[10.2,[122,21,48]]],CBMAX=10.5,CBMIN=6.0,SFN=0.06;
@@ -398,7 +405,10 @@ const fmt=new Intl.DateTimeFormat('en-US',{timeZone:PT,weekday:'short',hour:'num
 const fWk=new Intl.DateTimeFormat('en-US',{timeZone:PT,weekday:'short'}),fDn=new Intl.DateTimeFormat('en-US',{timeZone:PT,day:'numeric'});
 const fDay={format:t=>fWk.format(t)+' '+fDn.format(t)};
 const fTime=new Intl.DateTimeFormat('en-US',{timeZone:PT,hour:'numeric',minute:'2-digit'});
-const lab=t=>fmt.format(t).replace(' AM',' am').replace(' PM',' pm');
+const fMD=new Intl.DateTimeFormat('en-US',{timeZone:PT,month:'numeric',day:'numeric'});
+const lab=t=>`${fWk.format(t)} ${fMD.format(t)}, ${fTime.format(t).replace(' AM',' am').replace(' PM',' pm')}`;
+// header label: date small, on its own line on phones
+const labH=t=>`<small>${fWk.format(t)} ${fMD.format(t)}</small> ${fTime.format(t).replace(' AM',' am').replace(' PM',' pm')}`;
 const tm=t=>fTime.format(t).replace(' AM',' am').replace(' PM',' pm');
 const blk=t=>Math.max(0,Math.min(QPF.length-1,Math.floor((t-B0)/(3*H))));
 function blocks(){const out=[];for(let b=0;b<QPF.length;b++){let m=-9;for(let t=B0+b*3*H;t<=B0+(b+1)*3*H;t+=10*60e3)m=Math.max(m,lvl(t));
@@ -414,13 +424,13 @@ const csvg=document.querySelector('#chart svg');let CG=null;
 function drawChart(){
   const W=csvg.clientWidth,Hh=csvg.clientHeight;if(!W)return;
   const m={l:46,r:8,t:8},rainH=24,rowH=11,gap=3,ch=Math.max(80,Hh-(8+6+24+6+3*14+40)),rows=['flood','drains','wind'];
-  let lo0=99,hi0=-99;for(let t=t0;t<=t1;t+=20*60e3){const a=tide(t),e=a+anom(t)+(high?HI:0);lo0=Math.min(lo0,a-OPN,e-RG-OPN);hi0=Math.max(hi0,e+RG-OPN)}
+  let lo0=99,hi0=-99;for(let t=t0;t<=t1;t+=20*60e3){const a=tide(t),e=a+anom(t)+hiAt(t),r=rgAt(t);lo0=Math.min(lo0,a-OPN,e-r-OPN);hi0=Math.max(hi0,e+r-OPN)}
   const yMin=Math.floor(lo0-0.2),yMax=Math.max(10.5,Math.ceil(hi0+0.3)),pw=W-m.l-m.r;
   const X=t=>m.l+(t-t0)/(t1-t0)*pw,Y=v=>m.t+(yMax-(v-OPN))/(yMax-yMin)*ch;
   const rT=m.t+ch+6,rowT=rT+rainH+6,rEnd=rowT+rows.length*(rowH+gap),axY=rEnd+14,hY=rEnd+12,dY=rEnd+28;
   let up='',lo='',lk='',tb='';
-  for(let t=t0;t<=t1;t+=20*60e3){const a=tide(t),e=a+anom(t)+(high?HI:0),x=X(t).toFixed(1);
-    lk+=(lk?'L':'M')+x+' '+Y(e).toFixed(1);tb+=(tb?'L':'M')+x+' '+Y(a).toFixed(1);up+=(up?'L':'M')+x+' '+Y(e+RG).toFixed(1);lo='L'+x+' '+Y(e-RG).toFixed(1)+lo}
+  for(let t=t0;t<=t1;t+=20*60e3){const a=tide(t),e=a+anom(t)+hiAt(t),r=rgAt(t),x=X(t).toFixed(1);
+    lk+=(lk?'L':'M')+x+' '+Y(e).toFixed(1);tb+=(tb?'L':'M')+x+' '+Y(a).toFixed(1);up+=(up?'L':'M')+x+' '+Y(e+r).toFixed(1);lo='L'+x+' '+Y(e-r).toFixed(1)+lo}
   let g=`<defs><clipPath id="cc"><rect x="${m.l}" y="${m.t-2}" width="${pw}" height="${ch+2}"/></clipPath></defs>`;
   for(let v=Math.ceil(yMin/2)*2;v<=yMax;v+=2)g+=`<line class="grid" x1="${m.l}" x2="${W-m.r}" y1="${Y(v+OPN)}" y2="${Y(v+OPN)}"/><text class="ax" x="${m.l-6}" y="${Y(v+OPN)+4}" text-anchor="end">${v} ft</text>`;
   for(let d=24;d<=dEnd();d+=2){const ds=Math.max(T(d,'00:00'),t0),de=Math.min(T(d+1,'00:00'),t1);if(de>ds)g+=`<rect x="${X(ds)}" y="${m.t}" width="${X(de)-X(ds)}" height="${dY+4-m.t}" fill="var(--ink)" opacity=".045"/>`}
@@ -438,7 +448,8 @@ function drawChart(){
     if(h)g+=`<line class="grid" x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t+ch}" opacity=".45"/>`;g+=`<line x1="${x}" x2="${x}" y1="${rEnd}" y2="${rEnd+3}" stroke="var(--mute)"/>`;
     if(sp>=14&&x>m.l+10&&x<W-m.r-10)g+=`<text class="axh" x="${x}" y="${hY}" text-anchor="middle">${nm[h/6]}</text>`}}
   for(let d=23;d<=dEnd();d++){const ds=Math.max(T(d,'00:00'),t0),de=Math.min(T(d+1,'00:00'),t1);const tn=(ds+de)/2,w=X(de)-X(ds);if(de-ds<4*H||w<30)continue;g+=`<text class="axb" x="${X(tn)}" y="${dY}" text-anchor="middle">${w<70?fDay.format(tn).split(' ')[0]:fDay.format(tn)}</text>`}
-  const now=Date.now();if(now>t0+30*60e3&&now<t1)g+=`<line x1="${X(now)}" x2="${X(now)}" y1="${m.t}" y2="${axY-12}" stroke="var(--mute)" stroke-dasharray="2 3"/><text class="ax" x="${X(now)+3}" y="${m.t+10}">now</text>`;
+  if(TF0>t0&&TF0<t1)g+=`<line x1="${X(TF0)}" x2="${X(TF0)}" y1="${m.t}" y2="${m.t+ch}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 3" opacity=".55"/><text class="ax" x="${X(TF0)+(X(TF0)>W-m.r-72?-4:4)}" y="${m.t+ch-6}" text-anchor="${X(TF0)>W-m.r-72?'end':'start'}">forecast \u2192</text>`;
+  const now=Date.now();if(now>t0+30*60e3&&now<t1)g+=`<line x1="${X(now)}" x2="${X(now)}" y1="${m.t}" y2="${axY-12}" stroke="var(--mute)" stroke-dasharray="2 3"/><text class="ax" x="${X(now)+(X(now)>W-m.r-40?-3:3)}" y="${m.t+ch-20}" text-anchor="${X(now)>W-m.r-40?'end':'start'}">now</text>`;
   g+=`<line id="cur" y1="${m.t}" y2="${axY-12}" stroke="var(--ink)" stroke-width="1.5"/><circle id="curd" r="4.5" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/>`;
   csvg.innerHTML=g;CG={X,Y,m,pw,yMin,yMax};
   moveCursor();
@@ -451,12 +462,12 @@ let drag=false;csvg.addEventListener('pointerdown',e=>{drag=true;pick(e)});addEv
 /* readout */
 function setSel(t){sel=Math.max(t0,Math.min(t1-STEP,t));update()}
 // keep t if it is in range and not yet past; else the next daily peak still ahead, else the present, else (all past) the last peak
-function pickSel(t){const now=Date.now(),q=x=>Math.round(x/STEP)*STEP;if(t>=t0&&t<=t1-STEP)return t;
-  if(now>=t0&&now<=t1-STEP){const n=days.find(e=>e.t>=now&&e.t<=t1-STEP);return n?q(n.t):Math.ceil(now/STEP)*STEP}
+// keep the selection if it is inside the window, else open on the window's highest peak (the page is an archive)
+function pickSel(t){const q=x=>Math.round(x/STEP)*STEP;if(t>=t0&&t<=t1-STEP)return t;
   const top=days.reduce((a,e)=>!a||e.h+anom(e.t)>a.h+anom(a.t)?e:a,null);return top?q(top.t):t0}
 function update(){
   const v=lvl(sel),c=cls(v),b=blk(sel),o=B[b];
-  document.getElementById('tlabel').textContent=lab(sel);
+  document.getElementById('tlabel').innerHTML=labH(sel);
   document.getElementById('scrub').value=Math.round((sel-t0)/STEP);
   document.getElementById('rBay').innerHTML=`<span class="sw" style="background:${CV(c)}"></span><span class="num">${(v-OPN).toFixed(1)} ft</span>, ${CN[c]} at the shoreline`;
   const q=QPF[b];let rain=q===0?'Dry.':q<0.5?'Light.':q<2?'Steady.':`Moderate, about ${(q/25.4).toFixed(2)} in over these 3 hours.`;
@@ -471,9 +482,9 @@ function update(){
 
 /* table */
 function table(){
-  document.querySelector('#tbl tbody').innerHTML=days.map(e=>{const a=anom(e.t)+(high?HI:0),v=e.h+a,c=cls(v),n=[...NWS,...GAUGE].find(p=>fDay.format(p.t)===fDay.format(e.t));
+  document.querySelector('#tbl tbody').innerHTML=days.map(e=>{const a=anom(e.t)+hiAt(e.t),v=e.h+a,c=cls(v),n=[...NWS,...GAUGE].find(p=>fDay.format(p.t)===fDay.format(e.t));
     return `<tr data-t="${e.t}" tabindex="0"><td>${fDay.format(e.t)}</td><td>${tm(e.t)}</td><td>${(e.h-OPN).toFixed(1)}</td><td><b>${(v-OPN).toFixed(1)}</b></td><td class="lvl"><i style="background:${CV(c)}"></i>${['None','Watch','Minor','Moderate','Major'][c]}</td><td>${n?(n.f+SFN).toFixed(1):''}</td></tr>`}).join('');
-  {const p=days.reduce((a,e)=>e.h+anom(e.t)>a.h+anom(a.t)?e:a),v=p.h+anom(p.t)+(high?HI:0);document.getElementById('dayg').textContent=`Peak ${fDay.format(p.t)}, ${tm(p.t)}: ${(v-OPN).toFixed(1)} ft, ${['no flooding','near minor','minor flooding','moderate flooding','major flooding'][cls(v)]}. Tap a day to jump to it`}
+  {const p=days.reduce((a,e)=>e.h+anom(e.t)>a.h+anom(a.t)?e:a),v=p.h+anom(p.t)+hiAt(p.t);document.getElementById('dayg').textContent=`Peak ${fDay.format(p.t)}, ${tm(p.t)}: ${(v-OPN).toFixed(1)} ft, ${['no flooding','near minor','minor flooding','moderate flooding','major flooding'][cls(v)]}. Tap a day to jump to it`}
 }
 document.querySelector('#tbl tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)setSel(+tr.dataset.t)});
 document.querySelector('#tbl tbody').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr');if(tr)setSel(+tr.dataset.t)}});
@@ -482,9 +493,9 @@ document.getElementById('scrub').addEventListener('input',e=>setSel(t0+e.target.
 const fLong=new Intl.DateTimeFormat('en-US',{timeZone:PT,weekday:'short',month:'short',day:'numeric'}),fHr=new Intl.DateTimeFormat('en-US',{timeZone:PT,hour:'numeric',minute:'numeric',hourCycle:'h23'}),fH12=new Intl.DateTimeFormat('en-US',{timeZone:PT,hour:'numeric'});
 // "Thu Nov 26" when the range ends at midnight, else "Fri Nov 27, 6 AM"
 const endLab=t=>fHr.format(t)==='00:00'?fLong.format(t-1).replace(',',''):`${fLong.format(t).replace(',','')}, ${fH12.format(t)}`;
-function rngLab(){const e=endLab(t1);
-  document.getElementById('hsub').textContent=RANGE===0?'Past week, Nov 23 to 30: what the SF gauge measured':`Forecast as of Mon Nov 30, 9 AM PT, through ${e}`;
-  document.getElementById('tlt').textContent=RANGE===0?'Bay level at SFO, Nov 23 to 30, measured':`Bay level at SFO, forecast through ${e}`}
+const fMon=new Intl.DateTimeFormat('en-US',{timeZone:PT,month:'short',day:'numeric'});
+function rngLab(){const r=`${fMon.format(t0)} to ${fMon.format(t1-1)}`,k=t1<=TF0?'measured':t0>=TF0?'forecast as of Nov 30, 9 AM':'measured to Nov 30, 9 AM, then forecast';
+  document.getElementById('hsub').textContent=`${r}: ${k}`;document.getElementById('tlt').textContent=`Bay level at SFO, ${r}`}
 function weekTides(){if(!WEEK||!WEEK.tides)return;for(const z of ZONES){const h=WEEK.tides[z];if(h)EVZ[z]=h.map(([tt,v])=>({t:parseT(tt),h:v}))}}
 function useWeek(w){OP.splice(0,OP.length,...mk(w.op));SFE.splice(0,SFE.length,...mk(w.sfe));
   NWS.splice(0,NWS.length,...nwsP(w.nws));AN.splice(0,AN.length,...mkAN(OBS,w.tail));
@@ -493,24 +504,30 @@ let rngBusy=false;
 // fetch JSON; a non-2xx answer or no answer within DTO ms counts as a failure (no AbortSignal.timeout: older Safari lacks it)
 const DTO=20000;function getJSON(u){const c=typeof AbortController==='function'?new AbortController():null;let tm;
   return Promise.race([fetch(u,c?{signal:c.signal}:{}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),new Promise((_,no)=>{tm=setTimeout(()=>{if(c)c.abort();no(new Error('timeout'))},DTO)})]).finally(()=>clearTimeout(tm))}
-async function setRange(n,force){if(rngBusy||(n===RANGE&&!force))return;
-  if(n===7&&!WEEK){rngBusy=true;const b7=document.getElementById('r7');b7.setAttribute('aria-busy','true');
-    const rm=document.getElementById('rngMsg');
-    try{useWeek(await getJSON(DB+'data/week.json'))}
-    catch(e){console.warn('week data',e);b7.title="Couldn't load the 7-day forecast. Try again.";rm.textContent='The 7-day forecast did not load. Try 7 days again, or check NWS.';rm.hidden=false;rngBusy=false;b7.removeAttribute('aria-busy');return}
-    rm.hidden=true;rngBusy=false;b7.removeAttribute('aria-busy')}
-  RANGE=n;
-  if(n===0){t0=TP0;t1=TP1}else{t0=TF0;t1=n===7?Math.min(TF0+7*24*H,WEEK_END):T1_3}
-  for(const [id,m] of [['rp',0],['r3',3],['r7',7]])document.getElementById(id).setAttribute('aria-pressed',n===m);
+const dnum=v=>{const [,mo,dd]=v.split('-').map(Number);return mo===12?dd+30:dd};
+const dval=d=>d>30?`2026-12-${String(d-30).padStart(2,'0')}`:`2026-11-${String(d).padStart(2,'0')}`;
+async function setDates(src){if(rngBusy)return;
+  const fI=document.getElementById('dFrom'),tI=document.getElementById('dTo'),rm=document.getElementById('rngMsg');
+  const cl=v=>!v||v<D_MIN?D_MIN:v>D_MAX?D_MAX:v;let a=cl(fI.value),b=cl(tI.value||D_MAX);
+  if(a>b){if(src==='to')a=b;else b=a}
+  if(T(dnum(b)+1,'00:00')>EMB_END&&!WEEK){rngBusy=true;tI.setAttribute('aria-busy','true');
+    try{useWeek(await getJSON(DB+'data/week.json'));rm.hidden=true}
+    catch(e){console.warn('week data',e);rm.textContent='The forecast past Dec 4 did not load, so the chart stops there. Pick the dates again to retry, or check NWS.';rm.hidden=false;
+      b=dval(Math.min(dnum(b),34));if(a>b)a=b}
+    rngBusy=false;tI.removeAttribute('aria-busy')}
+  fI.value=a;tI.value=b;tI.min=a;fI.max=b;
+  t0=T(dnum(a),'00:00');t1=Math.min(T(dnum(b)+1,'00:00'),WEEK?WEEK_END:EMB_END);
   // measured data has no range band or High case
-  RG=n===0?0:0.3;const hb=document.getElementById('high');hb.disabled=n===0;hb.title=n===0?'Past week shows what the gauge measured, so there is no High case':'High case: 0.3 ft above the likely forecast';
-  if(n===0&&high){high=false;document.getElementById('likely').setAttribute('aria-pressed',true);hb.setAttribute('aria-pressed',false)}
-  document.getElementById('kfc').textContent=n===0?'measured':'forecast';document.getElementById('krg').style.display=n===0?'none':'';
+  const hasF=t1>TF0,hb=document.getElementById('high');hb.disabled=!hasF;
+  hb.title=hasF?'High case: 0.3 ft above the likely forecast (forecast part only)':'These dates are all measured, so there is no High case';
+  if(!hasF&&high){high=false;document.getElementById('likely').setAttribute('aria-pressed',true);hb.setAttribute('aria-pressed',false)}
+  document.getElementById('kfc').textContent=t1<=TF0?'measured':t0>=TF0?'forecast':'measured, then forecast';
+  document.getElementById('krg').style.display=hasF?'':'none';
   rngLab();
   document.getElementById('scrub').max=Math.round((t1-t0)/STEP)-1;
   mkDays();sel=pickSel(sel);B=blocks();table();drawChart();setSel(sel)}
-for(const [id,n] of [['rp',0],['r3',3],['r7',7]])document.getElementById(id).addEventListener('click',()=>setRange(n));
-for(const id of ['likely','high'])document.getElementById(id).addEventListener('click',()=>{if(RANGE===0&&id==='high')return;high=id==='high';
+for(const [id,src] of [['dFrom','from'],['dTo','to']])document.getElementById(id).addEventListener('change',()=>setDates(src));
+for(const id of ['likely','high'])document.getElementById(id).addEventListener('click',()=>{if(id==='high'&&t1<=TF0)return;high=id==='high';
   document.getElementById('likely').setAttribute('aria-pressed',!high);document.getElementById('high').setAttribute('aria-pressed',high);B=blocks();table();drawChart();update()});
 document.getElementById('back').addEventListener('click',()=>setSel(sel-H));document.getElementById('fwd').addEventListener('click',()=>setSel(sel+H));
 let timer=null;const icon=document.getElementById('playIcon');
@@ -592,7 +609,7 @@ const GLR=/[?&]nogl\b/.test(location.search)?null:(()=>{try{
 if(GLR){msvg.before(GLR.cv);msvg.parentNode.classList.add('gl');document.documentElement.classList.add('hasgl')}
 const pctBelow=(st,w)=>{if(!st||!st.n||w==null)return null;let n=0;st.hist.forEach((h,c)=>{if(c<41&&(c===0?4:4+0.25*c)<=w)n+=h});return n/st.n};
 const parseT=s=>Date.parse(s.replace(' ','T')+':00-08:00');
-function zl(z,t){if(z==='op')return lvl(t)-OPN;if(z==='sf')return sfLvl(t)+SFN;const ev=EVZ[z];if(!ev)return null;return tideE(ev,t)+anom(t)+(high?HI:0)-NAVZ[z]}
+function zl(z,t){if(z==='op')return lvl(t)-OPN;if(z==='sf')return sfLvl(t)+SFN;const ev=EVZ[z];if(!ev)return null;return tideE(ev,t)+anom(t)+hiAt(t)-NAVZ[z]}
 function zlAll(t){const o={};for(const z of ZONES)o[z]=zl(z,t);return o}
 const LBL=[['Terminals',37.6162,-122.3893,'ml'],['San Francisco Bay',37.626,-122.332,'mlw'],['Millbrae',37.598,-122.404,'ml'],['San Bruno',37.6345,-122.4095,'ml'],['South San Francisco',37.6545,-122.424,'ml'],['Burlingame',37.5845,-122.358,'ml'],['San Mateo',37.5685,-122.322,'ml'],['San Francisco',37.758,-122.445,'mbig'],['Embarcadero',37.7975,-122.4005,'ml'],['Mission Bay',37.7705,-122.398,'ml'],['Hunters Point',37.7265,-122.381,'ml'],['Candlestick',37.712,-122.393,'ml'],['Brisbane',37.683,-122.408,'ml'],['Daly City',37.69,-122.467,'ml'],['Pacifica',37.62,-122.48,'ml'],['Ocean Beach',37.755,-122.498,'ml'],['Pacific Ocean',37.70,-122.52,'mlw'],['Golden Gate',37.815,-122.478,'mlw'],['Oakland',37.806,-122.262,'mbig'],['Berkeley',37.872,-122.27,'mcity'],['Richmond',37.937,-122.35,'mcity'],['Alameda',37.765,-122.252,'mcity'],['San Leandro',37.725,-122.150,'mcity'],['Hayward',37.668,-122.080,'mcity'],['Fremont',37.548,-121.988,'mcity'],['Foster City',37.556,-122.268,'mcity'],['Redwood City',37.486,-122.236,'mcity'],['Palo Alto',37.442,-122.145,'mcity'],['Mountain View',37.410,-122.077,'mcity'],['San Jose',37.43,-121.925,'mbig'],['Half Moon Bay',37.463,-122.430,'mcity'],['Oakland airport (OAK)',37.742,-122.205,'ml']];
 const GAU=[['Oyster Pt gauge',37.6650,-122.3770],['Coyote Pt gauge',37.5893,-122.3255],['SF gauge',37.8063,-122.4659],['Alameda gauge',37.7720,-122.3003],['Richmond gauge',37.9283,-122.4000],['Redwood City gauge',37.5068,-122.2119],['Coyote Creek gauge',37.4650,-122.0230]];
@@ -789,7 +806,7 @@ function aToForm(){const sb=document.querySelector('.sbar'),top=sb?sb.getBoundin
 aIn.addEventListener('focus',()=>{const q=aIn.value.trim();if(q.length>=4&&SUG.cache.has(q.toLowerCase()))sRender(q,SUG.cache.get(q.toLowerCase()));
   if(innerWidth<760){setTimeout(aToForm,280);setTimeout(aToForm,700)}});
 document.getElementById('zfind').addEventListener('click',()=>{const f=document.getElementById('addr');if(innerWidth>=760)f.scrollIntoView({block:'nearest'});aIn.focus({preventScroll:innerWidth<760})});
-setRange(0,true);
+setDates();
 }
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
