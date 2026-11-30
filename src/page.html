@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="When and how high the bay gets at SFO, the SF shoreline and Oakland airport, day by day: how Thanksgiving week's king tides went and what's ahead, with a Bay Area map of ground below the water. Unofficial estimate from NOAA tide predictions, the SF gauge and the NWS forecast.">
-<meta property="og:title" content="SFO flood week">
+<meta name="description" content="When and how high the bay gets at SFO, the SF shoreline and Oakland airport, day by day: how Thanksgiving week's king tides went and what was forecast next, with a Bay Area map of ground below the water. Archived, not updated after Nov 30, 2026. Unofficial estimate from NOAA tide predictions, the SF gauge and the NWS forecast.">
+<meta property="og:title" content="SFO flood week, Nov-Dec 2026">
 <meta property="og:description" content="Hour by hour bay levels at SFO, the SF waterfront and Oakland airport this week, with a map of the ground that sits below the water around the Bay and an address check.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sfofloodweek.com/">
-<meta property="og:image" content="https://sfofloodweek.com/og.jpg?v=4">
+<meta property="og:image" content="https://sfofloodweek.com/og.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SFO flood week: tide chart and a map of SFO ground that sits below the water level">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sfofloodweek.com/og.jpg?v=4">
+<meta name="twitter:image" content="https://sfofloodweek.com/og.jpg?v=5">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>SFO Flood Week</title>
+<title>SFO Flood Week, Nov-Dec 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -59,6 +59,8 @@ h1{font-size:clamp(24px,2.4vw,30px);line-height:1.1;margin:0;font-weight:700}
 .seg{display:flex;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;flex:none;margin-left:6px}
 .seg button{min-height:40px;padding:0 14px;border:0;background:none;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.ttl h1 .yr{font-weight:500;color:var(--mute)}
 .lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 14px}
 .kr{display:flex;flex-direction:column;line-height:1.2;border-left:4px solid var(--c0);padding-left:9px;transition:border-color .2s}
 .kn{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden}.kn .sn{display:none}.kr.short .ln{display:none}.kr.short .sn{display:inline}
@@ -73,7 +75,8 @@ h1{font-size:clamp(24px,2.4vw,30px);line-height:1.1;margin:0;font-weight:700}
 /* timeline */
 .tline{background:var(--panel);border-bottom:1px solid var(--line);padding-block:8px 6px}
 .tlh{display:grid;grid-template-columns:1fr auto;align-items:start;gap:3px 14px}.tlh .tlt{grid-column:1;grid-row:1}.tlh .key{grid-column:1/-1;grid-row:2}
-.tlh .segr{grid-column:2;grid-row:1;align-self:start}.tlh .segr button{min-height:32px;padding:0 11px;font-size:13.5px}
+.tlh .segr{grid-column:2;grid-row:1;align-self:start}
+@media (max-width:560px){.tlh{grid-template-columns:1fr}.tlh .segr{grid-column:1;grid-row:2;width:100%;margin:6px 0 2px}.tlh .segr button{flex:1}.tlh .key{grid-row:3}}.tlh .segr button{min-height:32px;padding:0 11px;font-size:13.5px}
 .tlt{font-size:19px;font-weight:700}
 .key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--mute)}
 .key i{display:inline-block;width:16px;height:3px;margin-right:5px;vertical-align:middle;border-radius:2px}
@@ -204,8 +207,8 @@ html:not(.nolow) .mapw.gl .landp,html:not(.nolow) .mapw.gl .sfop{fill:none;strok
 <body>
 <header class="hd pad">
   <div class="hdi">
-    <div class="ttl"><h1>SFO flood week</h1><span class="sub">Now through <span id="rngTo">Thu Dec 3</span>, forecast as of Mon Nov 30, 9 AM PT</span></div>
-    <p class="warn"><b>Unofficial estimate, not a flood warning.</b> A low reading doesn't mean a spot stays dry. <a href="https://www.weather.gov/mtr/">NWS Bay Area alerts</a></p>
+    <div class="ttl"><h1>SFO flood week <span class="yr">Nov-Dec 2026</span></h1><span class="sub" id="hsub">Past week, Nov 23 to 30: what the SF gauge measured</span></div>
+    <p class="warn"><b>Not updated after Nov 30, 2026.</b> Unofficial estimate, not a flood warning; a low reading doesn't mean a spot stays dry. <a href="https://www.weather.gov/mtr/">NWS Bay Area alerts</a></p>
   </div>
 </header>
 <div class="sbar">
@@ -213,7 +216,7 @@ html:not(.nolow) .mapw.gl .landp,html:not(.nolow) .mapw.gl .sfop{fill:none;strok
     <div class="ctl">
       <button class="play" id="play" aria-label="Play through the chart"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="playIcon" d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button>
       <button class="skip" id="back" aria-label="Back one hour"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3L5.5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <span class="tlabel" id="tlabel" aria-live="polite">Mon 9:00 am</span>
+      <span class="tlabel" id="tlabel" aria-live="polite">Wed 11:30 am</span>
       <button class="skip" id="fwd" aria-label="Forward one hour"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="seg" role="group" aria-label="Scenario"><button id="likely" aria-pressed="true">Likely</button><button id="high" aria-pressed="false" title="High case: 0.3 ft above the likely forecast">High</button></div>
     </div>
@@ -226,7 +229,7 @@ html:not(.nolow) .mapw.gl .landp,html:not(.nolow) .mapw.gl .sfop{fill:none;strok
 <main class="mainx">
 <div class="leftc">
 <section class="tline pad" aria-label="Week timeline">
-  <div class="tlh"><span class="tlt" id="tlt">Bay level at SFO, now through Thu Dec 3</span><div class="key"><span><i style="background:var(--teal)"></i>forecast</span><span><i style="background:var(--teal);opacity:.3;height:9px"></i>range</span><span><i style="background:var(--tab);height:1.5px"></i>tide table</span></div><div class="seg segr" role="group" aria-label="Time range"><button id="r3" aria-pressed="true">3 days</button><button id="r7" aria-pressed="false" title="Loads the 7-day forecast">7 days</button></div><p id="rngMsg" role="status" hidden style="grid-column:1/-1;margin:2px 0 0;font-size:13px;color:var(--ink)"></p></div>
+  <div class="tlh"><span class="tlt" id="tlt">Bay level at SFO, Nov 23 to 30, measured</span><div class="key"><span><i style="background:var(--teal)"></i><b id="kfc" style="font-weight:inherit">measured</b></span><span id="krg" style="display:none"><i style="background:var(--teal);opacity:.3;height:9px"></i>range</span><span><i style="background:var(--tab);height:1.5px"></i>tide table</span></div><div class="seg segr" role="group" aria-label="Time range"><button id="rp" aria-pressed="true" title="What the SF gauge measured, Nov 23 to 30">Past week</button><button id="r3" aria-pressed="false" title="Forecast as of Nov 30">3 days</button><button id="r7" aria-pressed="false" title="Loads the 7-day forecast">7 days</button></div><p id="rngMsg" role="status" hidden style="grid-column:1/-1;margin:2px 0 0;font-size:13px;color:var(--ink)"></p></div>
   <div class="fig" id="chart"><svg role="img" aria-label="Week of bay level next to SFO with flood thresholds, rain, and 3-hour flood, drain and wind ratings"></svg></div>
 </section>
 <aside class="side">
@@ -272,11 +275,11 @@ html:not(.nolow) .mapw.gl .landp,html:not(.nolow) .mapw.gl .sfop{fill:none;strok
       <p class="resn">Never walk or drive through floodwater. In an emergency, call 911. Hours and limits change, so check each link before you go.</p>
     </div></details></div>
   <div class="blk" id="days"><details class="fold"><summary><span class="st">Daily high tides</span><span class="sg" id="dayg">Tap a day to jump to its peak</span></summary>
-    <div class="tw"><table id="tbl"><thead><tr><th>Day</th><th>High tide</th><th>Tide table</th><th>Expected</th><th>Level</th><th>SF gauge</th></tr></thead><tbody></tbody></table></div>
-    <p class="note" style="margin-top:8px">Tap a day to jump to its peak. Feet (NAVD88) at Oyster Point, next to SFO. SF gauge, when shown, is the NWS forecast for the official gauge, which peaks about 40 minutes earlier; NWS has none this week.</p></details>
+    <div class="tw"><table id="tbl"><thead><tr><th>Day</th><th>High tide</th><th>Tide table</th><th>At SFO</th><th>Level</th><th>SF gauge</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" style="margin-top:8px">Tap a day to jump to its peak. Feet (NAVD88) at Oyster Point, next to SFO. SF gauge is what the official gauge measured that day, when shown; it peaks about 40 minutes before SFO.</p></details>
   </div>
-  <div class="blk" id="story"><details class="fold"><summary><span class="st">Last week, this week, Christmas week</span><span class="sg">Thanksgiving peaked Wed at about 9.3 ft; this week stays just under flood level</span></summary>
-    <p>Thanksgiving week peaked Wednesday. The San Francisco gauge topped out at 8.2 ft at 11:12 AM, about 0.3 ft under NWS's 8.5 ft forecast, which puts SFO's shoreline at about <b>9.3 ft</b>, minor flooding just under moderate. Thursday and Friday also reached minor at SFO (about 9.0 and 8.7 ft), and Saturday and Sunday stayed just under it. Sunday's storm pushed the bay up to about 1.9 ft above its tide table, but on lower tides.</p>
+  <div class="blk" id="story"><details class="fold"><summary><span class="st">Last week, this week, Christmas week</span><span class="sg">Last week peaked Tue and Wed at about 9.2 ft; this week stays just under flood level</span></summary>
+    <p>The chart opens on last week as measured: the SF gauge's hourly readings on top of Oyster Point's tide table. SFO's shoreline saw minor flooding every day from Monday to Friday, topping out at about <b>9.2 ft on both Tuesday and Wednesday</b>, just under moderate (9.4 ft). The gauge itself peaked at 8.2 ft on its own scale both days (8.3 ft on this page's scale), under NWS's 8.5 ft forecast for Wednesday. Saturday and Sunday stayed just under minor; Sunday's storm pushed the bay up to about 1.9 ft over its tide table, but on lower tides. Switch to 3 days or 7 days for the forecast as of Nov 30.</p>
     <p>This week the morning highs climb again. In the Likely case they come within about 0.1 to 0.3 ft of SFO's minor flood level (8.5 ft) Friday to Sunday, topping out near <b>8.4 ft Sunday mid-morning</b>. That assumes the bay keeps running about 1.2 ft over its tide table, where the gauge read Monday morning. NWS has no coastal flood forecast for the bay this week, only a beach hazards statement for the Pacific coast through Wednesday, so surge is the open question: the High case, 0.3 ft more, reaches minor from Saturday on.</p>
     <p>NWS's hourly grid for SFO has gusts up to about 28 mph Tuesday evening, about 0.4 in of rain from Thursday morning into Friday, and about 0.2 in Saturday night into Sunday. Switch the chart to 7 days to see the weekend.</p>
     <p>Christmas week's tide table runs higher than Thanksgiving's. At Oyster Point it reaches 8.3 ft on Dec 24 around 11:20 AM, against 8.1 ft on Nov 25, and Dec 22 to 25 all run above 8.0 ft. If the bay again sits about 1.2 ft over its table, SFO's shoreline would reach about 9.5 ft, moderate flood level. That's more than three weeks out, so treat it as a heads-up, not a forecast.</p></details>
@@ -299,17 +302,17 @@ html:not(.nolow) .mapw.gl .landp,html:not(.nolow) .mapw.gl .sfop{fill:none;strok
     </ul></details>
   </div>
   <div class="blk" id="method"><details class="fold"><summary><span class="st">How the estimate works</span><span class="sg">NOAA tide table plus the NWS forecast; ground heights from USGS lidar</span></summary>
-    <p><b>Expected</b> is NOAA's tide table at Oyster Point plus however far the San Francisco gauge runs above its own table. Through Monday morning that's what the gauge actually measured, 1.1 to 1.9 ft over Sunday's storm. NWS has no forecast for it this week, so from then on the page holds it at 1.2 ft, where the gauge read Monday morning and about where El Niño has held the bay between storms. Last week's numbers use the gauge's readings at each day's high. <b>Range</b> is 0.3 ft either side; <b>High case</b> adds 0.3 ft, the margin by which storm days beat the forecast surge last week, per the Oakland Flood Week analysis.</p>
+    <p><b>Expected</b> is NOAA's tide table at Oyster Point plus however far the San Francisco gauge runs above its own table. Through Monday morning that's what the gauge actually measured, 1.1 to 1.9 ft over Sunday's storm. NWS has no forecast for it this week, so from then on the page holds it at 1.2 ft, where the gauge read Monday morning and about where El Niño has held the bay between storms. Past week uses the gauge's hourly readings and the rain and wind measured at SFO's weather station; there is no range or High case for measured data. <b>Range</b> is 0.3 ft either side; <b>High case</b> adds 0.3 ft, the margin by which storm days beat the forecast surge last week, per the Oakland Flood Week analysis.</p>
     <p>SFO flood levels: minor 8.5 ft, moderate 9.4 ft, major 10.7 ft. These are NOAA's San Francisco thresholds, carried over as height above Oyster Point's average high tide. Expected is shown with a range of 0.3 ft either side.</p>
     <p>Rain and wind are NWS's gridded forecast for SFO, in 3-hour blocks. <b>Drains</b> turns orange when rain falls while the bay sits a foot or more above its average high tide, so outfalls can't empty, and red when that happens at minor flood level or higher. NWS notes high tide can arrive up to 90 minutes off the predicted time.</p>
     <p><b>All heights</b> are in feet above NAVD88, a fixed survey reference. NOAA's tide tables count from each station's own low-water mark instead: at the San Francisco gauge the two are within 0.1 ft, but at Oyster Point the low-water mark sits about 0.6 ft lower, so this page reads about 0.6 ft below NOAA's SFO-area tide tables. Flood levels under the color bar: SFO's shoreline protection, 9.2 ft in a typical section of SFO's maintenance drawings; the Embarcadero promenade and roadway between the Ferry Building and Pier 14, 9.2 ft; China Basin Park on Mission Creek, 9.3 ft (Port of San Francisco flood risk profiles). The Port notes nuisance flooding and wave splash near Pier 14 already happen below that level.</p>
     <p><b>Ground height</b> on the map shades all land by height above sea level (USGS 3DEP, cells about 90 m across). Near the water, pink to purple marks ground that sits below the water level at the selected time, shaded by how far below (pink under 1 ft, dark pink 1 to 2 ft, deep purple 2 ft or more), from the same lidar averaged into cells about 30 m across and compared with the water at the nearest gauge: Oyster Point from Candlestick south, the SF gauge elsewhere. It's a bathtub view. It ignores seawalls, levees, pumps and drains, so pink and purple ground inside the shoreline floods only if water gets over or through the shoreline and seawalls, and a wall thinner than a cell won't show. Heights are feet above NAVD88; forecast water is converted the same way (at Oyster Point, low-water datum sits about 0.57 ft below NAVD88). SFO's own maintenance drawings put existing shoreline protection at 9.2 ft in a typical section, and 1 m lidar sampled along 53 lines across SFO's bay edge puts about 20 of those crests below last Wednesday's forecast peak. Lidar can miss a thin wall, so treat that as a place to watch, not a forecast that water gets in.</p>
-    <p class="note">This page is a snapshot and doesn't update itself. Live data: <a href="https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290">SF gauge water level</a>, <a href="https://sf-bay-flood-watch.plotly.app">Bay Flood Watch</a>.</p></details>
+    <p class="note">This page is a snapshot, not updated after Nov 30, 2026. Live data: <a href="https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290">SF gauge water level</a>, <a href="https://sf-bay-flood-watch.plotly.app">Bay Flood Watch</a>.</p></details>
   </div>
   <div class="blk" id="sources" style="border-bottom:0"><details class="fold"><summary><span class="st">Sources</span><span class="sg">NWS, NOAA, SF Chronicle, NBC, OSM, Census, FAA</span></summary>
     <ul class="src">
       <li><a href="https://forecast.weather.gov/product.php?site=MTR&amp;issuedby=MTR&amp;product=AFD">NWS Bay Area forecast discussion</a> and <a href="https://forecast.weather.gov/product.php?site=MTR&amp;issuedby=MTR&amp;product=CFW">coastal hazard message</a>, Nov 30: a beach hazards statement for the Pacific coast, no coastal flood products for the bay; the same products Nov 23 to 25 for last week's San Francisco gauge forecasts; <a href="https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290">NOAA San Francisco gauge</a>: observed levels Nov 23 to Nov 30, 9 AM</li>
-      <li>NWS gridded forecast for SFO (rain, wind, gusts), updated Nov 30, 4:34 AM</li>
+      <li>NWS gridded forecast for SFO (rain, wind, gusts), updated Nov 30, 4:34 AM; <a href="https://www.weather.gov/wrh/timeseries?site=KSFO">SFO weather station (KSFO) observations</a>, Nov 23 to 30, for the Past week</li>
       <li><a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414392">NOAA tide predictions and datums, Oyster Point 9414392</a>; flood thresholds, San Francisco 9414290; Bay Area shoreline levels from the nearest of <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414750">Alameda 9414750</a>, <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414863">Richmond 9414863</a>, <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414523">Redwood City 9414523</a> and <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414575">Coyote Creek 9414575</a>, each with the same storm surge added; San Francisco and Oyster Point predictions through Dec 31 for Christmas week</li>
       <li><a href="https://www.sfchronicle.com/travel/article/sfo-airport-flood-weather-22543280.php">SF Chronicle: SFO will flood this week</a>; <a href="https://www.nbcbayarea.com/news/local/flooding-sfo-oak-national-weather-service/4180385/">NBC Bay Area</a>; <a href="https://deeparrival.com/news/sfo-flood-risk-san-francisco-meters-free-november-23-25-2026/">Deep Arrival</a></li>
       <li>Port of San Francisco Waterfront Resilience Program flood risk profiles: Ferry Building (Subarea 2-2), Mission Rock (Subarea 3-3)</li>
@@ -347,33 +350,36 @@ html:not(.nolow) .mapw.gl .landp,html:not(.nolow) .mapw.gl .sfop{fill:none;strok
 </main>
 <footer class="ft pad">
   <p><b>Credit:</b> this page is a remix of <a href="https://claude.ai/artifact/7udMTTZs1kN4kNBM3pfFgo">Oakland Flood Week</a>, the flood map someone shared on Reddit that started it. If you're in Oakland or the East Bay, check it out.</p>
-  <p class="note">A snapshot of the NOAA and NWS forecasts as of Mon Nov 30, 9 AM PT. It doesn't update itself; check the NWS for anything newer.</p>
+  <p class="note"><b>Not updated after Nov 30, 2026.</b> A snapshot of NOAA's measurements and the NWS forecast as of Mon Nov 30, 9 AM PT; check the NWS for anything newer.</p>
 </footer>
 <script>
 /*GEO*/
 {
 const H=3600e3,T=(d,hm)=>Date.parse(d>30?`2026-12-${String(d-30).padStart(2,'0')}T${hm}:00-08:00`:`2026-11-${d}T${hm}:00-08:00`),mk=a=>a.map(([d,hm,h])=>({t:T(d,hm),h}));
-const OP=mk([[29,'04:44',6.164],[29,'09:49',3.048],[29,'15:13',6.948],[29,'22:27',-0.497],[30,'05:37',6.364],[30,'11:15',2.708],[30,'16:26',6.159],[30,'23:24',0.057],[31,'06:26',6.656],[31,'12:37',2.157],[31,'17:48',5.484],[32,'00:21',0.64],[32,'07:12',6.991],[32,'13:47',1.482],[32,'19:17',5.094],[33,'01:15',1.223],[33,'07:53',7.305],[33,'14:47',0.808],[33,'20:41',5.034],[34,'02:06',1.779],[34,'08:31',7.545],[34,'15:37',0.231],[34,'21:54',5.192],[35,'02:55',2.283],[35,'09:06',7.688],[35,'16:20',-0.2],[35,'22:56',5.425],[36,'03:41',2.709]]);
+const OP=mk([[22,'23:15',5.72],[23,'04:07',2.501],[23,'10:06',8.26],[23,'17:18',-1.104],[24,'00:12',5.915],[24,'04:52',2.813],[24,'10:46',8.535],[24,'18:03',-1.485],[25,'01:07',6.026],[25,'05:39',3.038],[25,'11:30',8.646],[25,'18:52',-1.652],[26,'02:01',6.059],[26,'06:30',3.172],[26,'12:19',8.55],[26,'19:42',-1.607],[27,'02:55',6.054],[27,'07:26',3.225],[27,'13:12',8.225],[27,'20:35',-1.372],[28,'03:50',6.07],[28,'08:31',3.197],[28,'14:09',7.674],[28,'21:30',-0.987],[29,'04:44',6.164],[29,'09:49',3.048],[29,'15:13',6.948],[29,'22:27',-0.497],[30,'05:37',6.364],[30,'11:15',2.708],[30,'16:26',6.159],[30,'23:24',0.057],[31,'06:26',6.656],[31,'12:37',2.157],[31,'17:48',5.484],[32,'00:21',0.64],[32,'07:12',6.991],[32,'13:47',1.482],[32,'19:17',5.094],[33,'01:15',1.223],[33,'07:53',7.305],[33,'14:47',0.808],[33,'20:41',5.034],[34,'02:06',1.779],[34,'08:31',7.545],[34,'15:37',0.231],[34,'21:54',5.192],[35,'02:55',2.283],[35,'09:06',7.688],[35,'16:20',-0.2],[35,'22:56',5.425],[36,'03:41',2.709]]);
 // NWS San Francisco gauge forecast vs that gauge's own tide table at the same high tide
-const SFE=mk([[29,'04:03',5.011],[29,'08:49',3.048],[29,'14:32',5.649],[29,'21:27',-0.497],[30,'04:56',5.174],[30,'10:15',2.708],[30,'15:45',5.008],[30,'22:24',0.057],[31,'05:45',5.411],[31,'11:37',2.157],[31,'17:07',4.459],[31,'23:21',0.64],[32,'06:31',5.684],[32,'12:47',1.482],[32,'18:36',4.142],[33,'00:15',1.223],[33,'07:12',5.939],[33,'13:47',0.808],[33,'20:00',4.092],[34,'01:06',1.779],[34,'07:50',6.134],[34,'14:37',0.231],[34,'21:13',4.221],[35,'01:55',2.283],[35,'08:25',6.25],[35,'15:20',-0.2],[35,'22:15',4.41],[36,'02:41',2.709]]);
+const SFE=mk([[22,'15:35',-0.539],[22,'22:34',4.651],[23,'03:07',2.501],[23,'09:25',6.716],[23,'16:18',-1.104],[23,'23:31',4.809],[24,'03:52',2.813],[24,'10:05',6.939],[24,'17:03',-1.485],[25,'00:26',4.899],[25,'04:39',3.038],[25,'10:49',7.029],[25,'17:52',-1.652],[26,'01:20',4.926],[26,'05:30',3.172],[26,'11:38',6.952],[26,'18:42',-1.607],[27,'02:14',4.922],[27,'06:26',3.225],[27,'12:31',6.687],[27,'19:35',-1.372],[28,'03:09',4.935],[28,'07:31',3.197],[28,'13:28',6.239],[28,'20:30',-0.987],[29,'04:03',5.011],[29,'08:49',3.048],[29,'14:32',5.649],[29,'21:27',-0.497],[30,'04:56',5.174],[30,'10:15',2.708],[30,'15:45',5.008],[30,'22:24',0.057],[31,'05:45',5.411],[31,'11:37',2.157],[31,'17:07',4.459],[31,'23:21',0.64],[32,'06:31',5.684],[32,'12:47',1.482],[32,'18:36',4.142],[33,'00:15',1.223],[33,'07:12',5.939],[33,'13:47',0.808],[33,'20:00',4.092],[34,'01:06',1.779],[34,'07:50',6.134],[34,'14:37',0.231],[34,'21:13',4.221],[35,'01:55',2.283],[35,'08:25',6.25],[35,'15:20',-0.2],[35,'22:15',4.41],[36,'02:41',2.709]]);
 const nwsP=a=>a.map(([d,hm,f,tt])=>({t:T(d,hm),f,a:f-tt}));
 // NWS has no San Francisco gauge forecast this week (Nov 30), so no NWS points
 const NWS=nwsP([]);
-// observed SF gauge minus its tide table, hourly means, Sun Nov 29 to Mon Nov 30 9 AM
-const OBS=[[29,'00:30',1.34],[29,'03:30',1.37],[29,'06:30',1.35],[29,'09:30',1.17],[29,'12:30',1.35],[29,'15:30',1.76],[29,'18:30',1.85],[29,'21:30',1.63],[30,'00:30',1.47],[30,'03:30',1.37],[30,'06:30',1.53],[30,'08:30',1.19]];
-const mkAN=(o,tail)=>[...NWS.map(p=>({t:p.t,a:p.a})),...o.map(([d,hm,a])=>({t:T(d,hm),a})),...tail.map(([d,hm,a])=>({t:T(d,hm),a}))].sort((x,y)=>x.t-y.t);
+// SF gauge minus its tide table, hourly means from Mon Nov 23 12:30 AM to Mon Nov 30 9:30 AM (NOAA 9414290)
+const OBSH=[1.04,1,0.94,0.96,0.94,0.98,0.94,0.94,1.06,1.19,1.18,1.11,1.01,1.1,1.2,1.17,1.06,0.94,0.88,0.84,0.77,0.74,0.85,0.92,1.02,1.08,1.03,0.99,0.94,1,0.96,0.93,1.03,1.18,1.27,1.26,1.15,1.13,1.27,1.38,1.35,1.26,1.12,1.1,1.08,1.01,1.01,1.05,1.09,1.06,1.14,1.1,0.99,0.99,0.96,0.94,0.92,1.01,1.15,1.17,1.15,1.04,1.12,1.22,1.3,1.16,0.96,0.79,0.69,0.69,0.65,0.73,0.67,0.73,0.87,0.9,0.87,0.69,0.69,0.65,0.67,0.66,0.8,0.96,1.01,0.98,0.9,0.92,1.01,1.05,0.87,0.77,0.61,0.63,0.66,0.65,0.73,0.81,0.9,0.95,0.99,0.89,0.72,0.68,0.7,0.71,0.76,0.85,1.03,1.1,1.05,1.02,1.02,1.18,1.13,0.96,0.89,0.83,0.92,0.87,0.93,0.91,1,1.05,1.16,1.12,0.94,0.8,0.77,0.79,0.84,0.86,1.01,1.16,1.24,1.28,1.29,1.33,1.44,1.42,1.32,1.26,1.3,1.37,1.34,1.31,1.33,1.37,1.42,1.44,1.35,1.22,1.14,1.17,1.22,1.29,1.35,1.48,1.6,1.76,1.84,1.88,1.85,1.85,1.75,1.63,1.48,1.44,1.47,1.42,1.36,1.37,1.45,1.48,1.53,1.41,1.26,1.12],OBS=OBSH.map((a,i)=>({t:T(23,'00:30')+i*H,a}));
+// SF gauge daily highs as measured, ft above its low-water mark, for the day table
+const GAUGE=[[23,'09:30',7.94],[24,'10:06',8.23],[25,'11:12',8.21],[26,'11:36',7.97],[27,'12:18',7.75],[28,'13:54',7.48],[29,'14:30',7.29],[30,'05:00',6.66]].map(([d,hm,f])=>({t:T(d,hm),f}));
+const mkAN=(o,tail)=>[...NWS.map(p=>({t:p.t,a:p.a})),...o,...tail.map(([d,hm,a])=>({t:T(d,hm),a}))].sort((x,y)=>x.t-y.t);
 // from now on: the bay held 1.2 ft over its table, where the gauge read Monday morning and about where it sat between storms last week
-const TAIL=[[30,'09:30',1.2]];
+const TAIL=[[30,'10:30',1.2]];
 const AN=mkAN(OBS,TAIL);
-const MHHW=7.18,THR=[9.05-0.5,9.05,9.98,11.25],HI=0.3,RG=0.3;
-const QPF=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0.8,0.8,0.8,1.2,1.4,1,0.8,0.8,0.9,0.4,0.1,0];
-const WND=[21,15,10,9,8,8,0,1,5,7,10,15,16,18,23,23,21,15,9,5,5,7,7,5,6,6,6,8,10,10,7,9,9,8,6,8,9,9,8,7];
-const GST=[29,21,14,12,12,9,5,3,5,9,14,18,20,21,26,28,28,20,10,6,6,7,7,5,7,7,7,9,14,14,13,16,16,13,10,13,16,16,16,13];
-// data window: forecast as of Mon Nov 30 9 AM; the chart starts at the current hour, from then until Thu Dec 3 noon
-const B0=T(30,'00:00'),t0=Math.min(Math.max(Math.floor(Date.now()/36e5)*36e5,T(30,'09:00')),T(33,'12:00')),STEP=15*60e3;
-// 3 days: whole days, through the midnight after the next 72 hours (3 to 4 days), within the data built into the page (to Sat Dec 5)
-const ceilDay=x=>{let d=23;while(T(d,'00:00')<x)d++;return T(d,'00:00')},T1_3=Math.min(ceilDay(t0+72*H),T(36,'00:00'));
-let RANGE=3,WEEK=null,WEEK_END=0,t1=T1_3;
+const MHHW=7.18,THR=[9.05-0.5,9.05,9.98,11.25],HI=0.3;let RG=0;// range band: 0.3 ft for forecasts, none for measured
+// 3-hour blocks from Mon Nov 23: KSFO measured through Mon Nov 30 9 AM (Mon Nov 23 before 10 AM from that day's forecast), then the NWS grid
+const QPF=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4.4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1.3,1.5,0.6,0,0.8,0.3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.5,0.8,0.8,0.8,1.2,1.4,1,0.8,0.8,0.9,0.4,0.1,0,0,0,0,0,0,0,0,1.1];
+const WND=[6,7,7,6,6,5,6,5,5,5,3,3,6,9,7,9,8,0,11,3,10,8,5,0,3,0,5,5,6,8,3,0,0,0,3,3,3,6,6,6,9,0,6,9,6,3,5,8,8,10,8,16,16,18,15,11,14,9,6,9,8,8,0,1,5,7,10,15,16,18,23,23,21,15,9,5,5,7,7,5,6,6,6,8,10,10,7,9,9,8,6,8,9,9,8,7,6,3,2,5,5,5,5,7];
+const GST=[6,7,8,6,6,5,6,5,5,5,3,3,6,23,7,9,8,0,11,3,10,8,5,0,3,0,5,5,6,8,3,0,0,0,3,3,3,6,6,6,9,0,6,9,6,3,5,8,8,10,8,16,31,30,18,23,14,9,6,12,12,9,5,3,5,9,14,18,20,21,26,28,28,20,10,6,6,7,7,5,7,7,7,9,14,14,13,16,16,13,10,13,16,16,16,13,13,7,5,7,7,7,9,13];
+// windows are fixed (the page is not updated after Nov 30): Past week = measured Nov 23 to Nov 30 9 AM; 3 and 7 days = the forecast as of Nov 30 9 AM
+const B0=T(23,'00:00'),STEP=15*60e3,TP0=T(23,'00:00'),TP1=T(30,'09:00'),TF0=T(30,'09:00');
+// 3 days: Mon 9 AM through the end of Thu Dec 3; 7 days: a week from Mon 9 AM, within the 7-day data
+const T1_3=T(34,'00:00');
+let RANGE=0,WEEK=null,WEEK_END=0,t0=TP0,t1=TP1;
 function tideE(ev,t){for(let i=0;i<ev.length-1;i++){const a=ev[i],b=ev[i+1];if(t>=a.t&&t<=b.t){const f=(t-a.t)/(b.t-a.t);return a.h+(b.h-a.h)*(1-Math.cos(Math.PI*f))/2}}return ev[ev.length-1].h}
 const tide=t=>tideE(OP,t);
 function anom(t){if(t<=AN[0].t)return AN[0].a;for(let i=0;i<AN.length-1;i++){const a=AN[i],b=AN[i+1];if(t<=b.t)return a.a+(b.a-a.a)*(t-a.t)/(b.t-a.t)}return AN[AN.length-1].a}
@@ -445,7 +451,9 @@ let drag=false;csvg.addEventListener('pointerdown',e=>{drag=true;pick(e)});addEv
 /* readout */
 function setSel(t){sel=Math.max(t0,Math.min(t1-STEP,t));update()}
 // keep t if it is in range and not yet past; else the next daily peak still ahead, else the present, else (all past) the last peak
-function pickSel(t){const now=Date.now(),ok=t>=t0&&t<=t1-STEP;if(ok&&t>=now)return t;const q=x=>Math.round(x/STEP)*STEP,n=days.find(e=>e.t>=now&&e.t<=t1-STEP);if(n)return q(n.t);if(now>=t0&&now<=t1-STEP)return Math.ceil(now/STEP)*STEP;return ok?t:days.length?q(days[days.length-1].t):t}
+function pickSel(t){const now=Date.now(),q=x=>Math.round(x/STEP)*STEP;if(t>=t0&&t<=t1-STEP)return t;
+  if(now>=t0&&now<=t1-STEP){const n=days.find(e=>e.t>=now&&e.t<=t1-STEP);return n?q(n.t):Math.ceil(now/STEP)*STEP}
+  const top=days.reduce((a,e)=>!a||e.h+anom(e.t)>a.h+anom(a.t)?e:a,null);return top?q(top.t):t0}
 function update(){
   const v=lvl(sel),c=cls(v),b=blk(sel),o=B[b];
   document.getElementById('tlabel').textContent=lab(sel);
@@ -463,7 +471,7 @@ function update(){
 
 /* table */
 function table(){
-  document.querySelector('#tbl tbody').innerHTML=days.map(e=>{const a=anom(e.t)+(high?HI:0),v=e.h+a,c=cls(v),n=NWS.find(p=>fDay.format(p.t)===fDay.format(e.t));
+  document.querySelector('#tbl tbody').innerHTML=days.map(e=>{const a=anom(e.t)+(high?HI:0),v=e.h+a,c=cls(v),n=[...NWS,...GAUGE].find(p=>fDay.format(p.t)===fDay.format(e.t));
     return `<tr data-t="${e.t}" tabindex="0"><td>${fDay.format(e.t)}</td><td>${tm(e.t)}</td><td>${(e.h-OPN).toFixed(1)}</td><td><b>${(v-OPN).toFixed(1)}</b></td><td class="lvl"><i style="background:${CV(c)}"></i>${['None','Watch','Minor','Moderate','Major'][c]}</td><td>${n?(n.f+SFN).toFixed(1):''}</td></tr>`}).join('');
   {const p=days.reduce((a,e)=>e.h+anom(e.t)>a.h+anom(a.t)?e:a),v=p.h+anom(p.t)+(high?HI:0);document.getElementById('dayg').textContent=`Peak ${fDay.format(p.t)}, ${tm(p.t)}: ${(v-OPN).toFixed(1)} ft, ${['no flooding','near minor','minor flooding','moderate flooding','major flooding'][cls(v)]}. Tap a day to jump to it`}
 }
@@ -474,28 +482,35 @@ document.getElementById('scrub').addEventListener('input',e=>setSel(t0+e.target.
 const fLong=new Intl.DateTimeFormat('en-US',{timeZone:PT,weekday:'short',month:'short',day:'numeric'}),fHr=new Intl.DateTimeFormat('en-US',{timeZone:PT,hour:'numeric',minute:'numeric',hourCycle:'h23'}),fH12=new Intl.DateTimeFormat('en-US',{timeZone:PT,hour:'numeric'});
 // "Thu Nov 26" when the range ends at midnight, else "Fri Nov 27, 6 AM"
 const endLab=t=>fHr.format(t)==='00:00'?fLong.format(t-1).replace(',',''):`${fLong.format(t).replace(',','')}, ${fH12.format(t)}`;
-function rngLab(){const e=endLab(t1);document.getElementById('rngTo').textContent=e;document.getElementById('tlt').textContent=`Bay level at SFO, now through ${e}`}
+function rngLab(){const e=endLab(t1);
+  document.getElementById('hsub').textContent=RANGE===0?'Past week, Nov 23 to 30: what the SF gauge measured':`Forecast as of Mon Nov 30, 9 AM PT, through ${e}`;
+  document.getElementById('tlt').textContent=RANGE===0?'Bay level at SFO, Nov 23 to 30, measured':`Bay level at SFO, forecast through ${e}`}
 function weekTides(){if(!WEEK||!WEEK.tides)return;for(const z of ZONES){const h=WEEK.tides[z];if(h)EVZ[z]=h.map(([tt,v])=>({t:parseT(tt),h:v}))}}
 function useWeek(w){OP.splice(0,OP.length,...mk(w.op));SFE.splice(0,SFE.length,...mk(w.sfe));
-  NWS.splice(0,NWS.length,...nwsP(w.nws));AN.splice(0,AN.length,...mkAN(w.obs||[],w.tail));
+  NWS.splice(0,NWS.length,...nwsP(w.nws));AN.splice(0,AN.length,...mkAN(OBS,w.tail));
   QPF.splice(0,QPF.length,...w.qpf);WND.splice(0,WND.length,...w.wnd);GST.splice(0,GST.length,...w.gst);WEEK=w;WEEK_END=Date.parse(w.end);weekTides()}
 let rngBusy=false;
 // fetch JSON; a non-2xx answer or no answer within DTO ms counts as a failure (no AbortSignal.timeout: older Safari lacks it)
 const DTO=20000;function getJSON(u){const c=typeof AbortController==='function'?new AbortController():null;let tm;
   return Promise.race([fetch(u,c?{signal:c.signal}:{}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),new Promise((_,no)=>{tm=setTimeout(()=>{if(c)c.abort();no(new Error('timeout'))},DTO)})]).finally(()=>clearTimeout(tm))}
-async function setRange(n){if(rngBusy||n===RANGE)return;
+async function setRange(n,force){if(rngBusy||(n===RANGE&&!force))return;
   if(n===7&&!WEEK){rngBusy=true;const b7=document.getElementById('r7');b7.setAttribute('aria-busy','true');
     const rm=document.getElementById('rngMsg');
     try{useWeek(await getJSON(DB+'data/week.json'))}
-    catch(e){console.warn('week data',e);b7.title="Couldn't load the 7-day forecast. Try again.";rm.textContent='The 7-day forecast did not load, so this shows the 3-day forecast only. Try 7 days again, or check NWS.';rm.hidden=false;rngBusy=false;b7.removeAttribute('aria-busy');return}
+    catch(e){console.warn('week data',e);b7.title="Couldn't load the 7-day forecast. Try again.";rm.textContent='The 7-day forecast did not load. Try 7 days again, or check NWS.';rm.hidden=false;rngBusy=false;b7.removeAttribute('aria-busy');return}
     rm.hidden=true;rngBusy=false;b7.removeAttribute('aria-busy')}
-  RANGE=n;t1=n===7?Math.min(t0+7*24*H,WEEK_END):T1_3;
-  document.getElementById('r3').setAttribute('aria-pressed',n===3);document.getElementById('r7').setAttribute('aria-pressed',n===7);
+  RANGE=n;
+  if(n===0){t0=TP0;t1=TP1}else{t0=TF0;t1=n===7?Math.min(TF0+7*24*H,WEEK_END):T1_3}
+  for(const [id,m] of [['rp',0],['r3',3],['r7',7]])document.getElementById(id).setAttribute('aria-pressed',n===m);
+  // measured data has no range band or High case
+  RG=n===0?0:0.3;const hb=document.getElementById('high');hb.disabled=n===0;hb.title=n===0?'Past week shows what the gauge measured, so there is no High case':'High case: 0.3 ft above the likely forecast';
+  if(n===0&&high){high=false;document.getElementById('likely').setAttribute('aria-pressed',true);hb.setAttribute('aria-pressed',false)}
+  document.getElementById('kfc').textContent=n===0?'measured':'forecast';document.getElementById('krg').style.display=n===0?'none':'';
   rngLab();
   document.getElementById('scrub').max=Math.round((t1-t0)/STEP)-1;
-  mkDays();sel=pickSel(sel>=t1-STEP?0:sel);B=blocks();table();drawChart();setSel(sel)}
-for(const [id,n] of [['r3',3],['r7',7]])document.getElementById(id).addEventListener('click',()=>setRange(n));
-for(const id of ['likely','high'])document.getElementById(id).addEventListener('click',()=>{high=id==='high';
+  mkDays();sel=pickSel(sel);B=blocks();table();drawChart();setSel(sel)}
+for(const [id,n] of [['rp',0],['r3',3],['r7',7]])document.getElementById(id).addEventListener('click',()=>setRange(n));
+for(const id of ['likely','high'])document.getElementById(id).addEventListener('click',()=>{if(RANGE===0&&id==='high')return;high=id==='high';
   document.getElementById('likely').setAttribute('aria-pressed',!high);document.getElementById('high').setAttribute('aria-pressed',high);B=blocks();table();drawChart();update()});
 document.getElementById('back').addEventListener('click',()=>setSel(sel-H));document.getElementById('fwd').addEventListener('click',()=>setSel(sel+H));
 let timer=null;const icon=document.getElementById('playIcon');
@@ -774,11 +789,7 @@ function aToForm(){const sb=document.querySelector('.sbar'),top=sb?sb.getBoundin
 aIn.addEventListener('focus',()=>{const q=aIn.value.trim();if(q.length>=4&&SUG.cache.has(q.toLowerCase()))sRender(q,SUG.cache.get(q.toLowerCase()));
   if(innerWidth<760){setTimeout(aToForm,280);setTimeout(aToForm,700)}});
 document.getElementById('zfind').addEventListener('click',()=>{const f=document.getElementById('addr');if(innerWidth>=760)f.scrollIntoView({block:'nearest'});aIn.focus({preventScroll:innerWidth<760})});
-rngLab();table();setSel(pickSel(sel));
-// once the 3-day forecast is over, open the 7-day one; flag the page only when the newest data it has has ended
-(async()=>{if(Date.now()>=t1)await setRange(7);if(Date.now()<t1)return;const w=document.querySelector('.warn');if(!w)return;
-  const md=new Intl.DateTimeFormat('en-US',{timeZone:PT,month:'short',day:'numeric'}),a=md.format(B0),b=md.format(t1-1),sm=a.split(' ')[0]===b.split(' ')[0];
-  w.insertAdjacentText('afterbegin',`This page covered ${a} to ${sm?b.split(' ')[1]:b} and is no longer current. `)})();
+setRange(0,true);
 }
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
